@@ -1,0 +1,222 @@
+.about-content {
+    display: flex;
+    flex-direction: column;
+    gap: 50px;
+    align-items: center;
+    margin-top: 30px;
+}
+
+.section-title {
+    font-size: 2.5rem;
+    text-align: center;
+    margin-bottom: 2rem;
+    color: var(--text-color);
+    position: relative;
+}
+
+.section-title::after {
+    content: '';
+    display: block;
+    width: 60px;
+    height: 4px;
+    background: var(--secondary-color);
+    margin: 10px auto 0;
+    border-radius: 2px;
+}
+
+.about-bio {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 40px;
+    padding: 40px;
+    max-width: 900px;
+    width: 100%;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.bio-text {
+    flex: 2;
+    min-width: 300px;
+}
+
+.bio-text h3 {
+    font-size: 1.8rem;
+    color: var(--primary-color);
+    margin-bottom: 20px;
+}
+
+.bio-text p {
+    font-size: 1.1rem;
+    color: #a8b2d1;
+    line-height: 1.8;
+}
+
+.bio-stats {
+    flex: 1;
+    display: flex;
+    gap: 30px;
+    border-left: 2px solid var(--glass-border);
+    padding-left: 30px;
+}
+
+.bio-stats div {
+    text-align: center;
+}
+
+.bio-stats h4 {
+    font-size: 3rem;
+    color: var(--secondary-color);
+    line-height: 1;
+    margin-bottom: 5px;
+}
+
+.bento-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+    margin-top: 30px;
+    max-width: 1000px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.bento-item {
+    padding: 30px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    border-radius: 20px;
+    /* Ensure uniform border radius */
+    height: 100%;
+    /* Fill the grid cell */
+}
+
+/* Bio Card */
+.bio-card {
+    grid-row: auto;
+    /* Remove span */
+    justify-content: flex-start;
+}
+
+.bio-card h3 {
+    font-size: 1.8rem;
+    color: var(--primary-color);
+    margin-bottom: 20px;
+}
+
+.bio-card p {
+    color: #a8b2d1;
+    font-size: 1.05rem;
+    line-height: 1.7;
+    margin-bottom: 20px;
+}
+
+.bio-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: auto;
+}
+
+.bio-tags span {
+    background: rgba(255, 255, 255, 0.05);
+    padding: 5px 12px;
+    border-radius: 15px;
+    font-size: 0.85rem;
+    color: var(--secondary-color);
+    border: 1px solid var(--glass-border);
+}
+
+/* Image Card */
+.image-card {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.03), rgba(0, 0, 0, 0.2));
+}
+
+.about-avatar {
+    width: 250px;
+    height: 250px;
+    object-fit: cover;
+    border-radius: 20px;
+    border: 3px solid rgba(0, 240, 255, 0.3);
+    box-shadow: 0 0 20px rgba(0, 240, 255, 0.2);
+}
+
+/* Stats Card */
+.stats-card {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-around;
+    align-items: center;
+}
+
+.stat {
+    text-align: center;
+}
+
+.stat h4 {
+    font-size: 2rem;
+    color: var(--primary-color);
+    margin-bottom: 5px;
+    line-height: 1;
+}
+
+.stat span {
+    font-size: 0.8rem;
+    color: #8892b0;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+/* Skills Card - Full Width at Bottom */
+.skills-card {
+    grid-column: span 2;
+    flex-direction: row;
+    justify-content: space-around;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.skill-column {
+    flex: 1;
+    text-align: center;
+    min-width: 200px;
+}
+
+.skill-icon {
+    font-size: 2rem;
+    color: var(--secondary-color);
+    margin-bottom: 15px;
+}
+
+.skill-column h4 {
+    color: var(--text-color);
+    margin-bottom: 10px;
+    font-size: 1.1rem;
+}
+
+.skill-column p {
+    color: #a8b2d1;
+    font-size: 0.95rem;
+}
+
+@media (max-width: 768px) {
+    .bento-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .bio-card,
+    .skills-card {
+        grid-column: span 1;
+        grid-row: auto;
+    }
+
+    .skills-card {
+        flex-direction: column;
+        align-items: center;
+    }
+}

@@ -1,0 +1,63 @@
+/* Main cursor (Arrow Shape) */
+.cursor-dot {
+    width: 0;
+    height: 0;
+    border-left: 12px solid transparent;
+    border-right: 12px solid transparent;
+    border-bottom: 20px solid var(--primary-color);
+    position: fixed;
+    top: 0;
+    left: 0;
+    transform: translate(-50%, -50%) rotate(-45deg);
+    /* Roate to look like a pointer */
+    pointer-events: none;
+    z-index: 9999;
+    filter: drop-shadow(0 0 5px var(--primary-color));
+    background-color: transparent;
+    /* Override previous circle bg */
+    border-radius: 0;
+    /* Override circle radius */
+}
+
+/* Add a tail/inner part for better arrow look */
+.cursor-dot::after {
+    content: '';
+    position: absolute;
+    top: 20px;
+    left: -4px;
+    width: 8px;
+    height: 12px;
+    background-color: var(--primary-color);
+    transform: rotate(0deg);
+    display: none;
+    /* Keep it simple triangle for now or customize */
+}
+
+.cursor-outline {
+    display: none;
+}
+
+.cursor--hidden {
+    opacity: 0;
+}
+
+/* Click effect: Slight tilt */
+.cursor--clicked .cursor-dot {
+    transform: translate(-50%, -50%) rotate(-45deg) scale(0.9);
+}
+
+/* Hover effect: Color change to Secondary (Pink/Purple) */
+.cursor--link-hover .cursor-dot {
+    border-bottom-color: var(--secondary-color);
+    filter: drop-shadow(0 0 8px var(--secondary-color));
+    transform: translate(-50%, -50%) rotate(-45deg) scale(1.1);
+}
+
+/* Hide default cursor */
+body,
+a,
+button,
+input,
+textarea {
+    cursor: none;
+}
